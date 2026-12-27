@@ -1,7 +1,7 @@
 public with sharing class AccountTriggerHandler {
     
     // Whenever new account is created with CustomerPriority__c is High and SLA__c is Gold and Rating is Hot
-    // We need to create a child contact and related task assigned to account owner
+    // We need to create a child contact and related task assigned to account owner is updated.
     public static void createRelatedRecords(List<Account> accList){
         List<Contact> conList = new List<Contact>();
         List<Task> taskList = new List<Task>();
