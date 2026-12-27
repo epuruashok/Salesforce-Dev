@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title="Accounts" icon-name="standard:account">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh"
+            onclick={handleRefresh}>
+        </lightning-button-icon>
+
+        <div class="slds-p-horizontal_medium">
+            <lightning-input type="search" label="Search accounts" onchange={handleSearch}>
+            </lightning-input>
+            <lightning-combobox label="Industry" value={value} placeholder="Select Industry" options={options}
+                onchange={handleChange}>
+            </lightning-combobox>
+        </div>
+
+        <div class="slds-p-around_medium slds-is-relative">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:elseif={hasAccounts}>
+                <p class="slds-m-bottom_small">{accounts.length} record(s)</p>
+                <lightning-datatable key-field="Id" data={accounts} columns={columns} hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+            <template lwc:else>
+                <p>No accounts found.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
