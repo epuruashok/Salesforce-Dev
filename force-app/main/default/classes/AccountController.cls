@@ -15,6 +15,7 @@ public with sharing class AccountController {
             LIMIT 50
         ];
     }
+    // this comment added from Github
     @AuraEnabled(cacheable=true)
     public static List<Account> getAccountsInfo(){
         try {
