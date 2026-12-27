@@ -19,7 +19,7 @@ public with sharing class CaseTriggerHandler {
         }
         return accIds;
     }
-    // this method is used for calculate the child cases - updated again..
+    // this method is used for calculate the child cases.
     public static void childCaseCalculation(Set<Id> accIds){
         if(accIds.isEmpty()){
             return;
