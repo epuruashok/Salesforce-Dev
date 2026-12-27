@@ -2,6 +2,7 @@ public with sharing class AccountController {
 
     @AuraEnabled(cacheable=true)
     public static List<Account> getAccounts(String searchKey) {
+        //Checking string is blank, trimming white spaces
         String key = String.isBlank(searchKey) ? '%' : '%' + searchKey.trim() + '%';
 
         return [
