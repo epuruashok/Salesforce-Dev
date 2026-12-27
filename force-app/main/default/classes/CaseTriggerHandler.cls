@@ -9,7 +9,7 @@ public with sharing class CaseTriggerHandler {
     public static void afterUndeleteHandler(List<Case> newCases, Map<Id,Case> newCasesMap){
         childCaseCalculation(getUniqueIds(newCases));
     }
-
+    // this method is used for getting unique AccountIds.
     public static Set<Id> getUniqueIds(List<Case> Cases){
         Set<Id> accIds = new Set<Id>();
         for(Case caseRec : Cases){
@@ -19,6 +19,7 @@ public with sharing class CaseTriggerHandler {
         }
         return accIds;
     }
+    // this method is used for calculate the child cases.
     public static void childCaseCalculation(Set<Id> accIds){
         if(accIds.isEmpty()){
             return;
